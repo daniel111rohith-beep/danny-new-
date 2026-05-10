@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { GoogleGenAI } from "@google/genai";
+import { Analytics } from '@vercel/analytics/react';
 
 // --- SVG Icons ---
 
@@ -477,6 +478,7 @@ const App = () => {
       <NavigationBar />
       {!introComplete && <IntroAnimation />}
       {isOrderModalVisible && orderItemDetails && <OrderModal itemName={orderItemDetails.name} itemPrice={orderItemDetails.price} itemCategory={orderItemDetails.category} onClose={handleCloseModal} />}
+      <Analytics />
       <div className={`container ${introComplete ? 'is-visible' : ''}`}>
         <header className="app-header">
           <div className="logo">
